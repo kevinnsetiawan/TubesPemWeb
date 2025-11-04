@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Guru - SMP GIKI 2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="coba.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+
+    <header class="d-flex justify-content-between align-items-center p-3 custom-header fixed-top">
+        <div class="d-flex align-items-center">
+            <button class="btn text-white me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNav" aria-controls="offcanvasNav">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <span class="h5 mb-0 text-white">Laporan</span>
+        </div>
+
+        <div class="custom-header-right"></div>
+    </header>
+
+    <div class="offcanvas offcanvas-start custom-sidebar" tabindex="-1" id="offcanvasNav" aria-labelledby="offcanvasNavLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavLabel">Menu Guru</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column sidebar-nav-list">
+                <li class="nav-item p-2">
+                    <a class="nav-link text-dark" href="dashboard-guru.html"><i class="bi bi-house-door me-2"></i> Dashboard</a>
+                </li>
+                <li class="nav-item p-2">
+                    <a class="nav-link text-dark" href="absensi.html"><i class="bi bi-calendar-check me-2"></i> Absensi Siswa</a>
+                </li>
+                <li class="nav-item p-2">
+                    <a class="nav-link text-dark" href="kelas.html"><i class="bi bi-people-fill me-2"></i> Kelas Saya</a>
+                </li>
+                <li class="nav-item p-2">
+                    <a class="nav-link text-dark" href="jadwal.html"><i class="bi bi-calendar3 me-2"></i> Jadwal Mengajar</a>
+                </li>
+                <li class="nav-item p-2 active-nav">
+                    <a class="nav-link text-dark" href="laporan-guru.html"><i class="bi bi-file-earmark-text me-2"></i> Laporan</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container-fluid p-4 main-content" style="padding-top: 75px !important; padding-bottom: 90px !important;">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h5 text-dark">Laporan & Statistik</h2>
+            <div class="d-flex align-items-center user-info-box">
+                <i class="bi bi-person-circle fs-5 me-2 text-secondary"></i>
+                <span class="me-2 text-dark user-name">Guru</span>
+                <i class="bi bi-caret-down-fill text-secondary"></i>
+            </div>
+        </div>
+
+        <!-- Filter Periode -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-calendar3 me-2"></i>Filter Periode Laporan</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label for="bulanLaporan" class="form-label">Bulan</label>
+                                <select class="form-select" id="bulanLaporan">
+                                    <option value="01">Januari</option>
+                                    <option value="02">Februari</option>
+                                    <option value="03">Maret</option>
+                                    <option value="04">April</option>
+                                    <option value="05">Mei</option>
+                                    <option value="06">Juni</option>
+                                    <option value="07">Juli</option>
+                                    <option value="08">Agustus</option>
+                                    <option value="09">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="tahunLaporan" class="form-label">Tahun</label>
+                                <select class="form-select" id="tahunLaporan">
+                                    <option value="2024">2024</option>
+                                    <option value="2025" selected>2025</option>
+                                    <option value="2026">2026</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="kelasLaporan" class="form-label">Kelas</label>
+                                <select class="form-select" id="kelasLaporan">
+                                    <option value="">Semua Kelas</option>
+                                    <option value="9A">Kelas 9A</option>
+                                    <option value="9B">Kelas 9B</option>
+                                    <option value="9C">Kelas 9C</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">&nbsp;</label>
+                                <button class="btn btn-primary w-100" onclick="loadLaporan()">
+                                    <i class="bi bi-search me-1"></i>Tampilkan Laporan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-calendar-check text-primary fs-3"></i>
+                        <h5 class="card-title mt-2" id="totalAbsensiLaporan">0</h5>
+                        <p class="card-text text-muted">Total Absensi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-check-circle text-success fs-3"></i>
+                        <h5 class="card-title mt-2" id="totalHadirLaporan">0</h5>
+                        <p class="card-text text-muted">Total Hadir</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-x-circle text-danger fs-3"></i>
+                        <h5 class="card-title mt-2" id="totalTidakHadirLaporan">0</h5>
+                        <p class="card-text text-muted">Tidak Hadir</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-graph-up text-info fs-3"></i>
+                        <h5 class="card-title mt-2" id="persentaseKehadiranLaporan">0%</h5>
+                        <p class="card-text text-muted">Kehadiran Rata-rata</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laporan Absensi per Kelas -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-table me-2"></i>Laporan Absensi per Kelas</h5>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-success btn-sm" onclick="exportLaporan()">
+                                <i class="bi bi-download me-1"></i>Export Laporan
+                            </button>
+                            <button class="btn btn-info btn-sm" onclick="printLaporan()">
+                                <i class="bi bi-printer me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="tabelLaporanAbsensi">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Kelas</th>
+                                        <th>Total Siswa</th>
+                                        <th>Hadir</th>
+                                        <th>Tidak Hadir</th>
+                                        <th>Terlambat</th>
+                                        <th>Izin</th>
+                                        <th>Persentase</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelBodyLaporan">
+                                    <!-- Data laporan akan dimuat secara dinamis -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <nav aria-label="Page navigation" class="mt-3">
+                            <ul class="pagination justify-content-center" id="paginationLaporan">
+                                <!-- Pagination akan dibuat secara dinamis -->
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grafik Kehadiran -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Grafik Kehadiran per Kelas</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartKehadiranKelas" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-pie-chart me-2"></i>Distribusi Status Kehadiran</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartDistribusiStatus" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laporan Detail Siswa -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="bi bi-people-fill me-2"></i>Detail Kehadiran Siswa</h5>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-funnel me-1"></i>Urutkan
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="sortLaporan('nama')">Nama Siswa</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="sortLaporan('kehadiran-desc')">Kehadiran Tertinggi</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="sortLaporan('kehadiran-asc')">Kehadiran Terendah</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="sortLaporan('kelas')">Kelas</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="tabelDetailSiswa">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>NIS</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Kelas</th>
+                                        <th>Total Hari</th>
+                                        <th>Hadir</th>
+                                        <th>Tidak Hadir</th>
+                                        <th>Terlambat</th>
+                                        <th>Izin</th>
+                                        <th>Persentase</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelBodyDetailSiswa">
+                                    <!-- Data detail siswa akan dimuat secara dinamis -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Detail Laporan -->
+    <div class="modal fade" id="detailLaporanModal" tabindex="-1" aria-labelledby="detailLaporanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailLaporanModalLabel">Detail Laporan Absensi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Tanggal:</strong></div>
+                        <div class="col-sm-8" id="detailTanggal">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Mata Pelajaran:</strong></div>
+                        <div class="col-sm-8" id="detailMapel">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Kelas:</strong></div>
+                        <div class="col-sm-8" id="detailKelas">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Total Siswa:</strong></div>
+                        <div class="col-sm-8" id="detailTotalSiswa">-</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4"><strong>Ringkasan:</strong></div>
+                        <div class="col-sm-8" id="detailRingkasan">-</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6>Daftar Siswa:</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>NIS</th>
+                                            <th>Nama</th>
+                                            <th>Status</th>
+                                            <th>Waktu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="detailDaftarSiswa">
+                                        <!-- Data siswa akan dimuat secara dinamis -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary" onclick="exportDetailLaporan()">Export Detail</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let laporanData = [];
+        let chartKehadiran, chartDistribusi;
+
+        // Cek apakah user sudah login dan role guru
+        document.addEventListener('DOMContentLoaded', function() {
+            const userLogin = localStorage.getItem('userLogin');
+            if (!userLogin) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const userData = JSON.parse(userLogin);
+            if (userData.role !== 'Guru') {
+                alert('Akses ditolak. Halaman ini khusus untuk Guru.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Tampilkan nama user
+            const userNameElement = document.querySelector('.user-name');
+            if (userNameElement) {
+                userNameElement.textContent = userData.username;
+            }
+
+            // Set bulan dan tahun saat ini
+            setCurrentMonthYear();
+
+            // Load data laporan
+            loadLaporan();
+        });
+
+        // Set bulan dan tahun saat ini
+        function setCurrentMonthYear() {
+            const now = new Date();
+            const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+            const currentYear = now.getFullYear().toString();
+
+            document.getElementById('bulanLaporan').value = currentMonth;
+            document.getElementById('tahunLaporan').value = currentYear;
+        }
+
+        // Load laporan
+        function loadLaporan() {
+            // Simulasi data laporan absensi
+            laporanData = [
+                {
+                    tanggal: '2025-01-08',
+                    mapel: 'Matematika',
+                    kelas: '9A',
+                    totalSiswa: 15,
+                    hadir: 14,
+                    tidakHadir: 1,
+                    terlambat: 0,
+                    izin: 0,
+                    persentase: 93.3,
+                    status: 'Baik'
+                },
+                {
+                    tanggal: '2025-01-08',
+                    mapel: 'Matematika',
+                    kelas: '9B',
+                    totalSiswa: 15,
+                    hadir: 13,
+                    tidakHadir: 1,
+                    terlambat: 1,
+                    izin: 0,
+                    persentase: 86.7,
+                    status: 'Baik'
+                },
+                {
+                    tanggal: '2025-01-08',
+                    mapel: 'Matematika',
+                    kelas: '9C',
+                    totalSiswa: 15,
+                    hadir: 15,
+                    tidakHadir: 0,
+                    terlambat: 0,
+                    izin: 0,
+                    persentase: 100,
+                    status: 'Sangat Baik'
+                },
+                {
+                    tanggal: '2025-01-07',
+                    mapel: 'Matematika',
+                    kelas: '9A',
+                    totalSiswa: 15,
+                    hadir: 12,
+                    tidakHadir: 2,
+                    terlambat: 1,
+                    izin: 0,
+                    persentase: 80,
+                    status: 'Baik'
+                },
+                {
+                    tanggal: '2025-01-07',
+                    mapel: 'Matematika',
+                    kelas: '9B',
+                    totalSiswa: 15,
+                    hadir: 14,
+                    tidakHadir: 1,
+                    terlambat: 0,
+                    izin: 0,
+                    persentase: 93.3,
+                    status: 'Baik'
+                },
+                {
+                    tanggal: '2025-01-07',
+                    mapel: 'Matematika',
+                    kelas: '9C',
+                    totalSiswa: 15,
+                    hadir: 13,
+                    tidakHadir: 1,
+                    terlambat: 1,
+                    izin: 0,
+                    persentase: 86.7,
+                    status: 'Baik'
+                },
+                {
+                    tanggal: '2025-01-06',
+                    mapel: 'Matematika',
+                    kelas: '9A',
+                    totalSiswa: 15,
+                    hadir: 15,
+                    tidakHadir: 0,
+                    terlambat: 0,
+                    izin: 0,
+                    persentase: 100,
+                    status: 'Sangat Baik'
+                },
+                {
+                    tanggal: '2025-01-06',
+                    mapel: 'Matematika',
+                    kelas: '9B',
+                    totalSiswa: 15,
+                    hadir: 14,
+                    tidakHadir: 0,
+                    terlambat: 1,
+                    izin: 0,
+                    persentase: 93.3,
+                    status: 'Baik'
+                },
+                {
+                    tanggal: '2025-01-06',
+                    mapel: 'Matematika',
+                    kelas: '9C',
+                    totalSiswa: 15,
+                    hadir: 12,
+                    tidakHadir: 2,
+                    terlambat: 1,
+                    izin: 0,
+                    persentase: 80,
+                    status: 'Baik'
+                }
+            ];
+
+            // Filter berdasarkan bulan, tahun, dan kelas
+            const bulan = document.getElementById('bulanLaporan').value;
+            const tahun = document.getElementById('tahunLaporan').value;
+            const kelasFilter = document.getElementById('kelasLaporan').value;
+
+            let filteredData = laporanData.filter(item => {
+                const itemDate = new Date(item.tanggal);
+                const itemMonth = (itemDate.getMonth() + 1).toString().padStart(2, '0');
+                const itemYear = itemDate.getFullYear().toString();
+
+                const monthMatch = itemMonth === bulan;
+                const yearMatch = itemYear === tahun;
+                const kelasMatch = !kelasFilter || item.kelas === kelasFilter;
+
+                return monthMatch && yearMatch && kelasMatch;
+            });
+
+            // Hitung statistik
+            updateStatistik(filteredData);
+
+            // Tampilkan data dengan pagination
+            displayLaporanPage(filteredData, currentPage);
+            setupPagination(filteredData);
+
+            // Load detail siswa
+            loadDetailSiswa(filteredData);
+
+            // Load grafik
+            loadGrafik(filteredData);
+        }
+
+        // Update statistik
+        function updateStatistik(data) {
+            const totalAbsensi = data.length;
+            const totalHadir = data.reduce((sum, item) => sum + item.hadir, 0);
+            const totalTidakHadir = data.reduce((sum, item) => sum + item.tidakHadir, 0);
+            const rataRataPersentase = data.length > 0 ?
+                (data.reduce((sum, item) => sum + item.persentase, 0) / data.length).toFixed(1) : 0;
+
+            document.getElementById('totalAbsensiLaporan').textContent = totalAbsensi;
+            document.getElementById('totalHadirLaporan').textContent = totalHadir;
+            document.getElementById('totalTidakHadirLaporan').textContent = totalTidakHadir;
+            document.getElementById('persentaseKehadiranLaporan').textContent = rataRataPersentase + '%';
+        }
+
+        // Display halaman tertentu
+        function displayLaporanPage(data, page) {
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageData = data.slice(startIndex, endIndex);
+
+            let html = '';
+            pageData.forEach(item => {
+                const tanggalFormatted = new Date(item.tanggal).toLocaleDateString('id-ID');
+                const statusBadge = item.status === 'Sangat Baik' ? 'bg-success' :
+                                   item.status === 'Baik' ? 'bg-info' : 'bg-warning';
+
+                html += `
+                    <tr onclick="showDetailLaporan('${item.tanggal}', '${item.mapel}', '${item.kelas}', ${item.totalSiswa}, ${item.hadir}, ${item.tidakHadir}, ${item.terlambat}, ${item.izin})" style="cursor: pointer;">
+                        <td>${tanggalFormatted}</td>
+                        <td>${item.mapel}</td>
+                        <td>${item.kelas}</td>
+                        <td>${item.totalSiswa}</td>
+                        <td><span class="badge bg-success">${item.hadir}</span></td>
+                        <td><span class="badge bg-danger">${item.tidakHadir}</span></td>
+                        <td><span class="badge bg-warning">${item.terlambat}</span></td>
+                        <td><span class="badge bg-info">${item.izin}</span></td>
+                        <td>${item.persentase}%</td>
+                        <td><span class="badge ${statusBadge}">${item.status}</span></td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('tabelBodyLaporan').innerHTML = html;
+        }
+
+        // Setup pagination
+        function setupPagination(data) {
+            const totalPages = Math.ceil(data.length / itemsPerPage);
+            let paginationHtml = '';
+
+            if (totalPages > 1) {
+                // Previous button
+                paginationHtml += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Previous</a>
+                </li>`;
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHtml += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                        <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                    </li>`;
+                }
+
+                // Next button
+                paginationHtml += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Next</a>
+                </li>`;
+            }
+
+            document.getElementById('paginationLaporan').innerHTML = paginationHtml;
+        }
+
+        // Change page
+        function changePage(page) {
+            const bulan = document.getElementById('bulanLaporan').value;
+            const tahun = document.getElementById('tahunLaporan').value;
+            const kelasFilter = document.getElementById('kelasLaporan').value;
+
+            let filteredData = laporanData.filter(item => {
+                const itemDate = new Date(item.tanggal);
+                const itemMonth = (itemDate.getMonth() + 1).toString().padStart(2, '0');
+                const itemYear = itemDate.getFullYear().toString();
+
+                const monthMatch = itemMonth === bulan;
+                const yearMatch = itemYear === tahun;
+                const kelasMatch = !kelasFilter || item.kelas === kelasFilter;
+
+                return monthMatch && yearMatch && kelasMatch;
+            });
+
+            currentPage = page;
+            displayLaporanPage(filteredData, currentPage);
+            setupPagination(filteredData);
+        }
+
+        // Load detail siswa
+        function loadDetailSiswa(data) {
+            // Simulasi data detail siswa
+            const detailSiswa = [
+                { nis: '2024001', nama: 'Ahmad Rizki', kelas: '9A', totalHari: 20, hadir: 19, tidakHadir: 1, terlambat: 0, izin: 0, persentase: 95, status: 'Sangat Baik' },
+                { nis: '2024002', nama: 'Siti Aminah', kelas: '9A', totalHari: 20, hadir: 18, tidakHadir: 1, terlambat: 1, izin: 0, persentase: 90, status: 'Baik' },
+                { nis: '2024003', nama: 'Budi Santoso', kelas: '9A', totalHari: 20, hadir: 17, tidakHadir: 2, terlambat: 1, izin: 0, persentase: 85, status: 'Baik' },
+                { nis: '2024004', nama: 'Maya Sari', kelas: '9B', totalHari: 20, hadir: 20, tidakHadir: 0, terlambat: 0, izin: 0, persentase: 100, status: 'Sangat Baik' },
+                { nis: '2024005', nama: 'Rudi Hartono', kelas: '9B', totalHari: 20, hadir: 16, tidakHadir: 3, terlambat: 1, izin: 0, persentase: 80, status: 'Baik' },
+                { nis: '2024006', nama: 'Lisa Permata', kelas: '9C', totalHari: 20, hadir: 19, tidakHadir: 0, terlambat: 1, izin: 0, persentase: 95, status: 'Sangat Baik' }
+            ];
+
+            let html = '';
+            detailSiswa.forEach(siswa => {
+                const statusBadge = siswa.status === 'Sangat Baik' ? 'bg-success' : 'bg-info';
+
+                html += `
+                    <tr>
+                        <td>${siswa.nis}</td>
+                        <td>${siswa.nama}</td>
+                        <td>${siswa.kelas}</td>
+                        <td>${siswa.totalHari}</td>
+                        <td><span class="badge bg-success">${siswa.hadir}</span></td>
+                        <td><span class="badge bg-danger">${siswa.tidakHadir}</span></td>
+                        <td><span class="badge bg-warning">${siswa.terlambat}</span></td>
+                        <td><span class="badge bg-info">${siswa.izin}</span></td>
+                        <td>${siswa.persentase}%</td>
+                        <td><span class="badge ${statusBadge}">${siswa.status}</span></td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('tabelBodyDetailSiswa').innerHTML = html;
+        }
+
+        // Load grafik
+        function loadGrafik(data) {
+            // Hitung rata-rata per kelas
+            const kelasStats = {};
+            data.forEach(item => {
+                if (!kelasStats[item.kelas]) {
+                    kelasStats[item.kelas] = { total: 0, count: 0 };
+                }
+                kelasStats[item.kelas].total += item.persentase;
+                kelasStats[item.kelas].count += 1;
+            });
+
+            const labels = Object.keys(kelasStats);
+            const averages = labels.map(kelas => (kelasStats[kelas].total / kelasStats[kelas].count).toFixed(1));
+
+            // Grafik kehadiran per kelas
+            const ctx1 = document.getElementById('chartKehadiranKelas').getContext('2d');
+            if (chartKehadiran) chartKehadiran.destroy();
+            chartKehadiran = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Persentase Kehadiran (%)',
+                        data: averages,
+                        backgroundColor: ['rgba(54, 162, 235, 0.5)', 'rgba(255, 99, 132, 0.5)', 'rgba(75, 192, 192, 0.5)'],
+                        borderColor: ['rgba(54, 162, 235, 1)', 'rgba(255, 99, 132, 1)', 'rgba(75, 192, 192, 1)'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Hitung distribusi status
+            const statusCount = { hadir: 0, tidakHadir: 0, terlambat: 0, izin: 0 };
+            data.forEach(item => {
+                statusCount.hadir += item.hadir;
+                statusCount.tidakHadir += item.tidakHadir;
+                statusCount.terlambat += item.terlambat;
+                statusCount.izin += item.izin;
+            });
+
+            // Grafik distribusi status
+            const ctx2 = document.getElementById('chartDistribusiStatus').getContext('2d');
+            if (chartDistribusi) chartDistribusi.destroy();
+            chartDistribusi = new Chart(ctx2, {
+                type: 'pie',
+                data: {
+                    labels: ['Hadir', 'Tidak Hadir', 'Terlambat', 'Izin'],
+                    datasets: [{
+                        data: [statusCount.hadir, statusCount.tidakHadir, statusCount.terlambat, statusCount.izin],
+                        backgroundColor: [
+                            'rgba(40, 167, 69, 0.8)',
+                            'rgba(220, 53, 69, 0.8)',
+                            'rgba(255, 193, 7, 0.8)',
+                            'rgba(23, 162, 184, 0.8)'
+                        ]
+                    }]
+                }
+            });
+        }
+
+        // Sort laporan
+        function sortLaporan(type) {
+            // Implementasi sorting akan ditambahkan
+            alert('Fitur sorting akan diimplementasikan');
+        }
+
+        // Show detail laporan
+        function showDetailLaporan(tanggal, mapel, kelas, totalSiswa, hadir, tidakHadir, terlambat, izin) {
+            const tanggalFormatted = new Date(tanggal).toLocaleDateString('id-ID');
+
+            document.getElementById('detailTanggal').textContent = tanggalFormatted;
+            document.getElementById('detailMapel').textContent = mapel;
+            document.getElementById('detailKelas').textContent = kelas;
+            document.getElementById('detailTotalSiswa').textContent = totalSiswa;
+            document.getElementById('detailRingkasan').textContent = `Hadir: ${hadir}, Tidak Hadir: ${tidakHadir}, Terlambat: ${terlambat}, Izin: ${izin}`;
+
+            // Simulasi daftar siswa
+            const daftarSiswa = [
+                { nis: '2024001', nama: 'Ahmad Rizki', status: 'Hadir', waktu: '07:05' },
+                { nis: '2024002', nama: 'Siti Aminah', status: 'Hadir', waktu: '07:08' },
+                { nis: '2024003', nama: 'Budi Santoso', status: 'Terlambat', waktu: '07:15' },
+                { nis: '2024004', nama: 'Maya Sari', status: 'Hadir', waktu: '07:03' },
+                { nis: '2024005', nama: 'Rudi Hartono', status: 'Tidak Hadir', waktu: '-' }
+            ];
+
+            let html = '';
+            daftarSiswa.forEach(siswa => {
+                const statusBadge = siswa.status === 'Hadir' ? 'bg-success' :
+                                   siswa.status === 'Tidak Hadir' ? 'bg-danger' : 'bg-warning';
+                html += `
+                    <tr>
+                        <td>${siswa.nis}</td>
+                        <td>${siswa.nama}</td>
+                        <td><span class="badge ${statusBadge}">${siswa.status}</span></td>
+                        <td>${siswa.waktu}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('detailDaftarSiswa').innerHTML = html;
+
+            const modal = new bootstrap.Modal(document.getElementById('detailLaporanModal'));
+            modal.show();
+        }
+
+        // Export laporan
+        function exportLaporan() {
+            alert('Fitur export laporan akan diimplementasikan');
+        }
+
+        // Print laporan
+        function printLaporan() {
+            window.print();
+        }
+
+        // Export detail laporan
+        function exportDetailLaporan() {
+            alert('Fitur export detail laporan akan diimplementasikan');
+        }
+
+        // Tambahkan event listener untuk dropdown user
+        document.addEventListener('DOMContentLoaded', function() {
+            const userInfoBox = document.querySelector('.user-info-box');
+            if (userInfoBox) {
+                userInfoBox.style.cursor = 'pointer';
+                userInfoBox.addEventListener('click', function(e) {
+                    e.stopPropagation();
+
+                    // Hapus menu sebelumnya jika ada
+                    const existingMenu = document.querySelector('.dropdown-menu');
+                    if (existingMenu) {
+                        existingMenu.remove();
+                        return;
+                    }
+
+                    const menu = document.createElement('div');
+                    menu.className = 'dropdown-menu show position-absolute';
+                    menu.style.top = '100%';
+                    menu.style.right = '0';
+                    menu.style.zIndex = '1000';
+                    menu.innerHTML = `
+                        <a class="dropdown-item" href="#" onclick="logout()">
+                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                        </a>
+                    `;
+
+                    userInfoBox.appendChild(menu);
+
+                    // Tutup menu saat klik di luar
+                    setTimeout(() => {
+                        document.addEventListener('click', function closeMenu(e) {
+                            if (!userInfoBox.contains(e.target)) {
+                                menu.remove();
+                                document.removeEventListener('click', closeMenu);
+                            }
+                        });
+                    }, 100);
+                });
+            }
+        });
+
+        // Fungsi logout
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                localStorage.removeItem('userLogin');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

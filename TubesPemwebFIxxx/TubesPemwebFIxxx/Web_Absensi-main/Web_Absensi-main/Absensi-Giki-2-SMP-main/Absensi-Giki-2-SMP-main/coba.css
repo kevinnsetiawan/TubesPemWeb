@@ -1,0 +1,249 @@
+/* =========================
+   THEME VARIABLES
+   ========================= */
+:root {
+  --purple-dark: #3f317b;   /* Ungu gelap utama */
+  --purple-light: #5a4f91;  /* Ungu terang */
+  --purple-gradient: linear-gradient(135deg, #3f317b, #5a4f91);
+
+  --card-dark: #3c4273;
+  --card-light: #5c629e;
+
+  --blue-primary: #007bff;
+  --text-info-light: #b3e5fc;
+
+  --header-height: 65px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 4px 10px rgba(0,0,0,.08);
+  --shadow-md: 0 10px 24px rgba(0,0,0,.12);
+}
+
+/* =========================
+   GLOBAL
+   ========================= */
+html, body {
+  scroll-behavior: smooth;
+}
+
+.main-content {
+  padding-top: calc(var(--header-height) + 10px) !important;
+  padding-bottom: 90px !important; /* ruang untuk footer sticky bila ada */
+}
+
+/* =========================
+   HEADER
+   ========================= */
+.custom-header {
+  background: var(--purple-gradient);
+  height: var(--header-height);
+  z-index: 1050;
+  position: fixed;
+  left: 0; right: 0; top: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.custom-header-right {
+  background-color: rgba(255,255,255,.06); /* aksen halus, opsional */
+  width: 22%;
+  height: 100%;
+  position: absolute;
+  right: 0; top: 0;
+}
+
+/* =========================
+   SIDEBAR / OFFCANVAS
+   ========================= */
+.custom-sidebar {
+  width: 80%;
+  max-width: 300px;
+  border-right: 1px solid rgba(0,0,0,.06);
+  box-shadow: var(--shadow-sm);
+  /* Biar tidak menutupi header */
+  top: var(--header-height) !important;
+  height: calc(100% - var(--header-height)) !important;
+}
+
+.offcanvas-backdrop.show {
+  background-color: rgba(0,0,0,.6);
+}
+
+.sidebar-nav-list .nav-link {
+  color: #495057 !important;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: background-color .2s ease;
+}
+
+.sidebar-nav-list .nav-link:hover {
+  background-color: rgba(0,0,0,.04);
+}
+
+.sidebar-nav-list .active-nav {
+  border-left: 5px solid var(--purple-dark);
+  background-color: rgba(63,49,123,.06);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.sidebar-nav-list .active-nav .nav-link {
+  color: var(--purple-dark) !important;
+}
+
+/* =========================
+   CARDS & SCROLLABLE ROW
+   ========================= */
+.custom-card {
+  background: linear-gradient(135deg, var(--card-dark), var(--card-light));
+  color: #fff;
+  border-radius: var(--radius-lg);
+  border: 0;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-scroll-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 1rem;
+  padding-bottom: .5rem;
+  scroll-snap-type: x proximity;
+}
+
+.card-scroll-container > .card {
+  scroll-snap-align: start;
+  min-width: 240px;
+}
+
+.custom-arrow-btn {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 50%;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: .25rem;
+  color: #6c757d;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+/* =========================
+   TABLES
+   ========================= */
+.table-hover tbody tr:hover {
+  background-color: rgba(0,0,0,.02);
+}
+
+/* rapikan ukuran font di mobile biar muat */
+@media (max-width: 768px) {
+  .table-responsive { font-size: .875rem; }
+}
+
+/* =========================
+   FOOTER CTA (Sign up / Log in)
+   ========================= */
+.custom-footer {
+  padding: 15px !important;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.06);
+  z-index: 1000;
+  background-color: #fff;
+}
+
+.custom-btn {
+  width: 49%;
+  padding: 10px 0;
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-primary.custom-btn {
+  background-color: var(--blue-primary);
+  border-color: var(--blue-primary);
+}
+
+/* =========================
+   UTILITIES
+   ========================= */
+.text-info-light { color: var(--text-info-light) !important; cursor: pointer; }
+.text-truncate-mobile { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 768px) { .text-truncate-mobile { max-width: 150px; } }
+
+.loading { opacity: .6; pointer-events: none; }
+.spinner-border-sm { width: 1rem; height: 1rem; }
+
+/* Custom scrollbar untuk deretan card horizontal */
+.card-scroll-container::-webkit-scrollbar { height: 6px; }
+.card-scroll-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+.card-scroll-container::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+.card-scroll-container::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+/* =========================
+   USER BOX & DROPDOWN
+   ========================= */
+.user-info-box {
+  position: relative;
+  transition: all .2s ease;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+.user-info-box:hover {
+  background-color: rgba(255,255,255,.08);
+}
+
+/* dropdown yang ditempel via JS */
+.user-info-box .dropdown-menu {
+  inset: auto auto 0 0 !important; /* biar mepet ke kotaknya */
+  transform: translateY(100%);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================
+   RESPONSIVE TWEAKS
+   ========================= */
+@media (max-width: 768px) {
+  .main-content {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .custom-header { padding: 0 12px; }
+  .custom-header-right { width: 30%; }
+
+  .custom-card { min-width: 200px !important; }
+  .custom-btn   { font-size: 14px; padding: 8px 0; }
+
+  .btn-group-sm .btn {
+    padding: .25rem .5rem;
+    font-size: .75rem;
+  }
+
+  .modal-dialog { margin: .5rem; }
+  .form-control, .form-select { font-size: .9rem; }
+  .card-body { padding: 1rem .75rem; }
+  .card-body i { font-size: 2rem !important; }
+  .card-title { font-size: 1.15rem; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .custom-card { min-width: 220px; }
+  .main-content { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+@media (min-width: 1025px) {
+  .custom-sidebar { width: 300px; }
+  .main-content { padding-left: 30px !important; padding-right: 30px !important; }
+}
+
+/* =========================
+   HERO (landing)
+   ========================= */
+.hero-section {
+  /* fallback jika halaman belum punya style inline */
+  background: var(--purple-gradient);
+  min-height: 100vh;
+  display: flex; align-items: center;
+}
